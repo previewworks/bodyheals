@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>바디힐즈 발가락 양말 | BODY HEALS</title>
+<link rel="preload" href="./body-01.txt" as="fetch" crossorigin>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#142d4c;font-family:system-ui,sans-serif}
+main{width:100%;max-width:860px;margin:auto}img{display:block;width:100%;height:auto;border:0}section{position:relative;background:#fafafa}
+button{position:absolute;top:64px;left:50%;transform:translateX(-50%);border:1px solid #ccc;border-radius:6px;background:white;color:inherit;padding:12px 16px}
+</style></head>
+<body><main aria-label="바디힐즈 발가락 양말 상세페이지"></main>
+<noscript>상세페이지를 보려면 자바스크립트를 켜 주세요.</noscript>
+<script>
+const heights=[3971,1347,2130,2649,2471,2097,3125,1438,1676,1545,1174,1130,1162,1789,1361,2385,2675,1897,2938,1567,1553,1488];
+const labels=['바디힐즈 발가락 양말과 개발자 소개','오래 서 있거나 많이 걸은 날의 발 피로','발가락 양말과 발 건강','다섯 발가락을 각각 감싸는 구조','발가락 양말을 고르는 기준','세트 옵션별 가격과 배송비','개발 과정과 착용 테스트','발가락 양말 착용 모습','다섯 가지 체크 포인트','발가락 분리 구조','세 가지 원사','면 100% 겉실','신축성 있는 속실','압박 고무사','발목 밴드','로퍼 착용 및 두께 비교','운동과 발 마사지 활용법','발 스트레칭 루틴 안내','화이트와 블랙 상세 사진','사이즈 및 소재와 세탁 안내','자주 묻는 질문','고객센터와 교환 및 환불 정책'];
+const groups=[[0,3],[3,7],[7,12],[12,17],[17,22]];
+const main=document.querySelector('main');
+const parts=groups.map(([a,b],i)=>{
+  const section=document.createElement('section');
+  section.style.aspectRatio='860 / '+heights.slice(a,b).reduce((x,y)=>x+y,0);
+  main.append(section);
+  return section;
+});
+async function show(i,retries=2){
+  const [a,b]=groups[i], section=parts[i];
+  try{
+    const response=await fetch('./body-0'+(i+1)+'.txt',{cache:retries===2?'default':'reload'});
+    if(!response.ok)throw Error();
+    const images=(await response.text()).trim().split(/\r?\n\s*\r?\n/);
+    if(images.length!==b-a)throw Error();
+    const nodes=images.map((s,j)=>{
+      const n=a+j, img=new Image(860,heights[n]);
+      img.alt=labels[n];
+      img.decoding='async';
+      img.loading=n===0?'eager':'lazy';
+      if(!n)img.fetchPriority='high';
+      img.src='data:image/webp;base64,'+s.replace(/\s/g,'');
+      return img;
+    });
+    section.style.aspectRatio='auto';
+    section.replaceChildren(...nodes);
+  }catch(e){
+    if(retries>0)return setTimeout(()=>show(i,retries-1),1000);
+    const retry=document.createElement('button');
+    retry.textContent='이미지 다시 불러오기';
+    retry.onclick=()=>show(i);
+    section.replaceChildren(retry);
+  }
+}
+show(0).then(()=>{for(let i=1;i<groups.length;i++)show(i)});
+</script></body></html>
